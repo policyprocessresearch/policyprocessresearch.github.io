@@ -90,6 +90,7 @@ th{border-bottom:2px solid var(--bronze)}
 .person img{width:120px;height:120px;object-fit:cover;border-radius:50%;background:var(--mist);margin:0 0 10px}
 .prose .person h3{margin:0 0 2px;font-size:18px;color:var(--ink)}
 .person p{margin:0;font-size:15px;line-height:1.35;color:#5C4A30}
+.memoriam{display:block;margin-top:6px;font-style:italic;font-weight:600;color:var(--bronze)}
 @media (max-width:640px){
   body{font-size:17px}
   .wrap{padding-left:20px;padding-right:20px}
