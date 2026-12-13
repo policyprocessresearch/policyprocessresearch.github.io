@@ -4,9 +4,9 @@ old_url: "/resources-for-students/"
 last_modified: "2025-01-20"
 ---
 
-![](/media/2023/09/pexels-photo-1708988.jpeg)
+![Two attendees listening during a session at COPPR 2023](/media/2023/06/coppr2023_79a2206_1000w.jpg)
 
-*Photo by ICSA on [Pexels.com](https://www.pexels.com/photo/man-wearing-black-adidas-jacket-sitting-on-chair-near-another-man-wearing-blue-jacket-1708988/)*
+*Credit: [Cass Letson Images](https://www.cassletsonimages.com/)*
 
 ## COPPR Student Network
 

@@ -20,7 +20,7 @@ SECTION = [('index', 'Overview'), ('program', 'Program'), ('registration', 'Regi
            ('partner-journals', 'Partner journals'), ('sponsorship-opportunities', 'Sponsorship opportunities')]
 CITY = {'2023': 'Denver', '2024': 'Syracuse', '2026': 'Bern', '2028': 'Toronto'}
 # Old WordPress addresses with no page of their own on the new site.
-EXTRA_REDIRECTS = {'/coppr26-sponsorship-opportunities/': '/2026/sponsors/', '/organizing-team/': '/', '/venue/': '/',
+EXTRA_REDIRECTS = {'/coppr26-sponsorship-opportunities/': '/2026/sponsors/', '/venue/': '/',
                    '/program/': '/', '/travel-and-lodging/': '/', '/coppr-blog/': '/', '/1307-2/': '/',
                    '/2024-conference-submission-registration/': '/2024/', '/conference-participation-fund/': '/2024/'}
 

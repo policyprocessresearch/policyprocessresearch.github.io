@@ -16,9 +16,9 @@ COPPR targets seven components of policy process research:
 6. Learning from our history and supporting innovative and emergent ideas for our future;
 7. Engaging the challenges facing society and developing scholarship that advances human dignity.
 
-![](/media/2023/06/coppr2023_79a2293_1000w.jpg)
+![Conference attendees seated in a lecture hall](/media/2023/09/pexels-photo-1708988.jpeg)
 
-*Credit: [Cass Letson Images](https://www.cassletsonimages.com/)*
+*Photo by ICSA on [Pexels.com](https://www.pexels.com/photo/man-wearing-black-adidas-jacket-sitting-on-chair-near-another-man-wearing-blue-jacket-1708988/)*
 
 ## Diversity, Equity, and Inclusion Statement
 

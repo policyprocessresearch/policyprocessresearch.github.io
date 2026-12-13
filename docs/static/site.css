@@ -19,7 +19,7 @@ a:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
 /* header and footer */
 .top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px}
 .top img{display:block;height:54px;width:auto}
-.top nav{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:17px;font-weight:500}
+.top nav{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:16px;font-weight:500}
 .top nav a{text-decoration:none;color:var(--bronze);padding:6px 0}
 .top nav a:hover{color:var(--forest);text-decoration:underline}
 .bottom{background:var(--ink);color:#fff;font-size:16px;margin-top:0}
