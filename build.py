@@ -65,13 +65,14 @@ def write(url, page_html):
     open(path, 'w', encoding='utf-8').write(page_html)
 
 def main():
-    # Rebuild docs/ from scratch, but keep docs/media (the images and PDFs live only there).
+    # Rebuild docs/ from scratch, but keep docs/media (images and PDFs) and docs/CNAME (the domain setting).
     os.makedirs(OUT, exist_ok=True)
     for name in os.listdir(OUT):
-        if name != 'media':
+        if name not in ('media', 'CNAME'):   # CNAME is the custom-domain file GitHub adds
             p = os.path.join(OUT, name)
             shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     shutil.copytree(os.path.join(ROOT, 'static'), os.path.join(OUT, 'static'))
+    shutil.copy(os.path.join(ROOT, 'robots.txt'), os.path.join(OUT, 'robots.txt'))   # rules for crawlers
     pages, redirects = [], dict(EXTRA_REDIRECTS)
     for path in sorted(glob.glob(os.path.join(ROOT, 'content', '**', '*.md'), recursive=True)):
         rel = os.path.relpath(path, os.path.join(ROOT, 'content'))[:-3].replace(os.sep, '/')
