@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="wrap page">
+<article class="prose" style="max-width:none">
+<h1>Conferences</h1>
+</article>
+<section class="past" style="padding:0">
+<div class="row">
+<span class="yr bright">{{ cfg.next.year }}</span>
+<div>
+<h3>{{ cfg.next.city }}</h3>
+<p>{{ cfg.next.dates }}. {{ cfg.next.blurb }}</p>
+<a href="/{{ cfg.next.year }}/">About COPPR {{ cfg.next.year }}</a>
+</div>
+</div>
+{% for c in cfg.past %}
+<div class="row">
+<span class="yr {{ c.color }}">{{ c.year }}</span>
+<div>
+<h3>{{ c.place }}</h3>
+<p>{{ c.blurb }}</p>
+<a href="/{{ c.year }}/">{{ c.link }}</a>
+</div>
+</div>
+{% endfor %}
+</section>
+</div>
+{% endblock %}

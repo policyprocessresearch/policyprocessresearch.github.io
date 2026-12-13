@@ -1,0 +1,21 @@
+{
+  "site_name": "Conference on Policy Process Research",
+  "signup_url": "",
+  "media_base": "/media/",
+  "hero_photo": "2023/06/coppr2023_79a2293_1000w.jpg",
+  "hero_photo_credit": "Photo from COPPR 2023 in Denver. Credit: Cass Letson Images",
+  "bluesky": "https://bsky.app/profile/polprocessrsch.bsky.social",
+  "linkedin": "https://www.linkedin.com/company/policy-process-research/",
+  "next": {
+    "year": "2028", "city": "Toronto", "dates": "May 9–12, 2028",
+    "blurb": "The fourth Conference on Policy Process Research, co-hosted by the University of Toronto and McMaster University."
+  },
+  "past": [
+    {"year": "2026", "place": "Bern, Switzerland", "color": "copper",
+     "blurb": "January 20–23 at the University of Bern. The first COPPR held in Europe.", "link": "Bern program and archive"},
+    {"year": "2024", "place": "Syracuse, New York", "color": "forest",
+     "blurb": "May 14–17 at Syracuse University, with the COPPR@Zürich satellite for researchers in Europe.", "link": "Syracuse program and archive"},
+    {"year": "2023", "place": "Denver, Colorado", "color": "verdigris",
+     "blurb": "January 12–14 at the University of Colorado Denver. More than 400 participants from 40 countries, 57 panels and 216 presentations.", "link": "Denver schedule and archive"}
+  ]
+}

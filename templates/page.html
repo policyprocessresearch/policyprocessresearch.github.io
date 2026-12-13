@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="wrap page{% if subnav %} with-side{% endif %}">
+{% if subnav %}
+<nav class="side" aria-label="{{ city[page.year] }} {{ page.year }}">
+<p class="side-title"><a href="/{{ page.year }}/">{{ city[page.year] }} {{ page.year }}</a></p>
+{% for s in subnav %}<a href="{{ s.url }}"{% if s.here %} aria-current="page"{% endif %}>{{ s.label }}</a>
+{% endfor %}</nav>
+{% endif %}
+<article class="prose">
+<h1>{{ page.title }}</h1>
+{{ body }}
+</article>
+</div>
+{% endblock %}

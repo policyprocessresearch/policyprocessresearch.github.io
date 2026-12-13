@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="hero">
+<div class="wrap">
+<h1>{{ cfg.next.city }}</h1>
+<p class="when">{{ cfg.next.dates }}</p>
+<div class="hero-row">
+<p>{{ cfg.next.blurb }}</p>
+{% if cfg.signup_url %}<a class="pill" href="{{ cfg.signup_url }}">Get updates by email</a>{% else %}<a class="pill" href="/{{ cfg.next.year }}/">About COPPR {{ cfg.next.year }}</a>{% endif %}
+</div>
+</div>
+</section>
+<figure class="band">
+<img src="{{ cfg.media_base }}{{ cfg.hero_photo }}" alt="">
+<figcaption class="wrap">{{ cfg.hero_photo_credit }}</figcaption>
+</figure>
+<section class="wrap mission">
+<p>COPPR advances the scholarship of policy process theory and methods, and builds bridges between the research communities that use them.</p>
+<div class="links"><a href="/about/">Mission and impacts</a><a href="/anti-harassment-policy/">Anti-harassment policy</a></div>
+</section>
+<section class="wrap past">
+<h2>Past conferences</h2>
+{% for c in cfg.past %}
+<div class="row">
+<span class="yr {{ c.color }}">{{ c.year }}</span>
+<div>
+<h3>{{ c.place }}</h3>
+<p>{{ c.blurb }}</p>
+<a href="/{{ c.year }}/">{{ c.link }}</a>
+</div>
+</div>
+{% endfor %}
+</section>
+<section class="green">
+<div class="wrap cols">
+<div>
+<h2>Student network</h2>
+<p>A forum for graduate students to share projects at any stage, get constructive feedback and meet people with similar research interests.</p>
+<a href="/students/">Student network and guides</a>
+</div>
+{% if cfg.signup_url %}
+<div>
+<h2>Email updates</h2>
+<p>Calls for proposals, registration dates and program news for {{ cfg.next.city }} {{ cfg.next.year }}, sent to your inbox.</p>
+<a href="{{ cfg.signup_url }}">Get updates by email</a>
+</div>
+{% else %}
+<div>
+<h2>{{ cfg.next.city }} {{ cfg.next.year }}</h2>
+<p>Save the date: {{ cfg.next.dates }}. The call for proposals and registration details will be posted here.</p>
+<a href="/{{ cfg.next.year }}/">About COPPR {{ cfg.next.year }}</a>
+</div>
+{% endif %}
+</div>
+</section>
+{% endblock %}

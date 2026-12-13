@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} | {% endif %}{{ cfg.site_name }}</title>
+<meta name="description" content="{% block description %}The Conference on Policy Process Research (COPPR) advances the scholarship of policy process theory and methods.{% endblock %}">
+<link rel="icon" href="/static/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/static/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+<a href="/"><img src="/static/coppr-logo.jpg" alt="COPPR, Conference on Policy Process Research" width="165" height="54"></a>
+<nav aria-label="Main">
+<a href="/{{ cfg.next.year }}/">{{ cfg.next.city }} {{ cfg.next.year }}</a>
+<a href="/conferences/">Past conferences</a>
+<a href="/about/">Mission</a>
+<a href="/students/">Students</a>
+<a href="/anti-harassment-policy/">Anti-harassment policy</a>
+</nav>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="bottom">
+<div class="wrap">
+<span>{{ cfg.site_name }}</span>
+<span class="links"><a href="{{ cfg.bluesky }}">Bluesky</a><a href="{{ cfg.linkedin }}">LinkedIn</a><a href="/anti-harassment-policy/">Anti-harassment policy</a>{% if cfg.signup_url %}<a href="{{ cfg.signup_url }}">Email updates</a>{% endif %}</span>
+</div>
+</footer>
+</body>
+</html>

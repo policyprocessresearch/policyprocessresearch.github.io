@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block main %}
+<script>
+// Old WordPress file addresses (/wp-content/uploads/...) now live under /media/.
+if (location.pathname.indexOf('/wp-content/uploads/') === 0) {
+  location.replace(location.pathname.replace('/wp-content/uploads/', '/media/'));
+}
+</script>
+<div class="wrap page"><article class="prose">
+<h1>Page not found</h1>
+<p>This address doesn't match a page on the site. The site was reorganized in December 2026, so an old link may have moved.</p>
+<p><a href="/">Go to the homepage</a> or see <a href="/conferences/">all conferences</a>.</p>
+</article></div>
+{% endblock %}
