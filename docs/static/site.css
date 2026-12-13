@@ -1,0 +1,99 @@
+/* COPPR site styles. Colours are sampled from the logo. */
+:root{
+  --copper:#C17032; --copper-deep:#9E5733; --bronze:#4B3014; --ink:#2B1A09;
+  --forest:#145236; --verdigris:#388074; --mist:#DCE8E4; --rule:#D9D2C5;
+  --display:'Archivo','Arial Narrow',Arial,sans-serif;
+  --text:'Libre Franklin','Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--text);font-size:18px;line-height:1.55}
+img{max-width:100%;height:auto}
+a{color:var(--forest)}
+a:hover{color:var(--verdigris)}
+a:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:40px;padding-right:40px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:10}
+
+/* header and footer */
+.top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px}
+.top img{display:block;height:54px;width:auto}
+.top nav{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:17px;font-weight:500}
+.top nav a{text-decoration:none;color:var(--bronze);padding:6px 0}
+.top nav a:hover{color:var(--forest);text-decoration:underline}
+.bottom{background:var(--ink);color:#fff;font-size:16px;margin-top:0}
+.bottom .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;padding-top:34px;padding-bottom:34px}
+.bottom .links{display:flex;flex-wrap:wrap;gap:8px 28px}
+.bottom a{color:#fff}
+.bottom a:hover{color:#F1D9C4}
+
+/* homepage */
+.hero{background:var(--copper)}
+.hero .wrap{padding-top:68px;padding-bottom:60px}
+.hero h1{margin:0;font-family:var(--display);font-stretch:75%;font-weight:800;font-size:clamp(72px,14vw,184px);line-height:.9;letter-spacing:-.02em;color:#fff}
+.hero .when{margin:12px 0 0;font-family:var(--display);font-stretch:75%;font-weight:800;font-size:clamp(32px,5.4vw,66px);line-height:1.05;color:var(--ink)}
+.hero-row{margin-top:40px;display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;justify-content:space-between}
+.hero-row p{flex:1 1 420px;min-width:0;max-width:620px;margin:0;font-size:21px;line-height:1.45}
+.pill{display:inline-block;padding:15px 28px;background:var(--forest);color:#fff;text-decoration:none;font-weight:600;font-size:19px;border-radius:999px}
+.pill:hover{background:#0D3B27;color:#fff}
+.band{margin:0}
+.band img{display:block;width:100%;aspect-ratio:16/5;object-fit:cover;object-position:center 22%;background:var(--mist)}
+.band figcaption{font-size:14px;color:#5C4A30;padding-top:8px}
+.mission{padding-top:64px;padding-bottom:72px}
+.mission p{margin:0;max-width:980px;font-weight:500;font-size:clamp(25px,3.3vw,40px);line-height:1.24;letter-spacing:-.01em;color:var(--forest)}
+.mission .links{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px 32px;font-weight:500}
+.past{padding-bottom:80px}
+.past h2{margin:0 0 18px;font-size:22px;font-weight:600;color:var(--bronze)}
+.past .row{border-top:2px solid var(--bronze);padding:26px 0;display:flex;flex-wrap:wrap;gap:8px 40px;align-items:baseline}
+.past .row:last-child{border-bottom:2px solid var(--bronze)}
+.past .row>div{flex:1 1 420px;min-width:0}
+.past h3{margin:0;font-size:28px;font-weight:600;line-height:1.2}
+.past p{margin:6px 0 8px}
+.past a{font-weight:500}
+.yr{flex:0 0 200px;font-family:var(--display);font-stretch:75%;font-weight:800;font-size:84px;line-height:1}
+.yr.copper{color:var(--copper-deep)} .yr.forest{color:var(--forest)} .yr.verdigris{color:var(--verdigris)} .yr.bright{color:var(--copper)}
+.green{background:var(--forest);color:#fff}
+.green .cols{display:flex;flex-wrap:wrap;gap:44px 72px;padding-top:68px;padding-bottom:68px}
+.green .cols>div{flex:1 1 380px;min-width:0}
+.green h2{margin:0 0 12px;font-family:var(--display);font-stretch:75%;font-weight:800;font-size:40px;line-height:1.1}
+.green p{margin:0 0 16px}
+.green a{color:#fff;font-weight:500}
+.green a:hover{color:#F1D9C4}
+
+/* inside pages */
+.page{padding-top:44px;padding-bottom:88px}
+.with-side{display:flex;flex-wrap:wrap;gap:32px 64px;align-items:flex-start}
+.side{flex:0 0 220px;display:flex;flex-direction:column;border-top:6px solid var(--copper);padding-top:14px;font-size:17px}
+.side-title{margin:0 0 8px;font-family:var(--display);font-stretch:75%;font-weight:800;font-size:28px;line-height:1.1}
+.side-title a{color:var(--bronze);text-decoration:none}
+.side>a{padding:7px 0;text-decoration:none;color:var(--forest)}
+.side>a:hover{text-decoration:underline}
+.side>a[aria-current]{font-weight:600;color:var(--ink)}
+.prose{flex:999 1 520px;min-width:0;max-width:760px}
+.prose h1{margin:0 0 28px;font-family:var(--display);font-stretch:75%;font-weight:800;font-size:clamp(40px,6vw,68px);line-height:1;color:var(--bronze)}
+.prose h2{margin:44px 0 12px;font-size:28px;line-height:1.2;font-weight:600;color:var(--forest)}
+.prose h3{margin:32px 0 10px;font-size:22px;line-height:1.25;font-weight:600;color:var(--bronze)}
+.prose h4,.prose h5,.prose h6{margin:26px 0 8px;font-size:18px;font-weight:600}
+.prose p,.prose ul,.prose ol{margin:0 0 18px}
+.prose li{margin-bottom:6px}
+.prose img{display:block;margin:8px 0}
+.prose blockquote{margin:28px 0;padding:0 0 0 24px;border-left:6px solid var(--copper);font-size:21px;line-height:1.45;color:var(--bronze)}
+.prose hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+.button{display:inline-block;padding:13px 24px;background:var(--forest);color:#fff;text-decoration:none;font-weight:600;border-radius:999px}
+.button:hover{background:#0D3B27;color:#fff}
+.table-wrap{overflow-x:auto;margin:0 0 22px}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{border-bottom:2px solid var(--bronze)}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:28px 24px;margin:18px 0 36px}
+.person img{width:120px;height:120px;object-fit:cover;border-radius:50%;background:var(--mist);margin:0 0 10px}
+.prose .person h3{margin:0 0 2px;font-size:18px;color:var(--ink)}
+.person p{margin:0;font-size:15px;line-height:1.35;color:#5C4A30}
+@media (max-width:640px){
+  body{font-size:17px}
+  .wrap{padding-left:20px;padding-right:20px}
+  .yr{flex-basis:100%;font-size:64px}
+  .side{flex-basis:100%}
+  .band img{aspect-ratio:16/9}
+}
