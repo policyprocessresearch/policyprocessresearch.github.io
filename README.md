@@ -8,7 +8,7 @@ The website of the Conference on Policy Process Research, policyprocessresearch.
 - `site.json` holds the settings: the next conference's city and dates, the past-conference list on the homepage, the sign-up form link, and where images are loaded from.
 - `templates/` and `static/` hold the page layout, styles and logo.
 - `docs/media/` holds the images and PDFs, in the same year/month folders WordPress used. Add new files there and link to them as `/media/...`.
-- `robots.txt` asks AI crawlers not to collect the pages; ordinary search engines are allowed. Add new crawler names there as they appear.
+- `robots.txt` asks crawlers that train AI models to stay out. Search engines, and AI assistants that read a page to answer a question, are allowed. Add new training-crawler names there as they appear.
 - `build.py` turns all of that into the finished site in `docs/`. GitHub Pages publishes the `docs/` folder.
 
 ## Changing something
