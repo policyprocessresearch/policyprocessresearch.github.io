@@ -2,7 +2,7 @@
 """Builds the COPPR website: content/*.md + templates/ -> docs/ (the published site).
 Run:  python3 build.py      Needs:  pip install markdown jinja2
 """
-import json, os, re, shutil, glob, html
+import json, os, re, shutil, glob, html, hashlib
 import markdown
 from jinja2 import Environment, FileSystemLoader
 
@@ -87,7 +87,9 @@ def main():
     for p in pages:
         if p['year']:
             by_year.setdefault(p['year'], {})[p['slug']] = p
-    ctx = dict(cfg=CFG, years=sorted(by_year, reverse=True), city=CITY)
+    # Changes whenever the stylesheet changes, so browsers fetch the new one instead of a saved copy.
+    css_version = hashlib.md5(open(os.path.join(ROOT, 'static', 'site.css'), 'rb').read()).hexdigest()[:8]
+    ctx = dict(cfg=CFG, years=sorted(by_year, reverse=True), city=CITY, css_version=css_version)
     for p in pages:
         subnav = []
         if p['year']:

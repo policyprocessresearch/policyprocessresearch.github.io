@@ -48,7 +48,7 @@ COPPR 2028 in Toronto is co-organized by Adrienne Davidson (McMaster University)
 
 ### Raul Pacheco-Vega
 
-*Facultad Latinoamericana de Ciencias Sociales (FLACSO), Mexico*<span class="memoriam">In memoriam</span>
+*Facultad Latinoamericana de Ciencias Sociales (FLACSO), Mexico*<br><span class="memoriam">In memoriam</span>
 
 ![](/media/2023/05/evangelia_petridou.jpg)
 

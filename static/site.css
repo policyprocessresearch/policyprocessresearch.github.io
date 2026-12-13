@@ -37,10 +37,11 @@ a:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
 .hero-row p{flex:1 1 420px;min-width:0;max-width:620px;margin:0;font-size:21px;line-height:1.45}
 .pill{display:inline-block;padding:15px 28px;background:var(--forest);color:#fff;text-decoration:none;font-weight:600;font-size:19px;border-radius:999px}
 .pill:hover{background:#0D3B27;color:#fff}
-.band{margin:0}
-.band img{display:block;width:100%;aspect-ratio:16/5;object-fit:cover;object-position:center 22%;background:var(--mist)}
-.band figcaption{font-size:14px;color:#5C4A30;padding-top:8px}
-.mission{padding-top:64px;padding-bottom:72px}
+/* The photo is 1000px wide, so it is shown inside the page width, not stretched edge to edge. */
+.band{margin:0 auto;max-width:1200px;padding:40px 40px 0}
+.band img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover;object-position:center 30%;background:var(--mist)}
+.band figcaption{font-size:14px;color:#5C4A30;padding:8px 0 0}
+.mission{padding-top:56px;padding-bottom:72px}
 .mission p{margin:0;max-width:980px;font-weight:500;font-size:clamp(25px,3.3vw,40px);line-height:1.24;letter-spacing:-.01em;color:var(--forest)}
 .mission .links{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px 32px;font-weight:500}
 .past{padding-bottom:80px}
@@ -96,5 +97,6 @@ th{border-bottom:2px solid var(--bronze)}
   .wrap{padding-left:20px;padding-right:20px}
   .yr{flex-basis:100%;font-size:64px}
   .side{flex-basis:100%}
-  .band img{aspect-ratio:16/9}
+  .band{padding:20px 20px 0}
+  .band img{aspect-ratio:3/2}
 }
