@@ -29,12 +29,12 @@ a:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
 .bottom a:hover{color:#F1D9C4}
 
 /* homepage */
-.hero{background:var(--copper)}
+.hero{background:var(--copper-deep)}
 .hero .wrap{padding-top:68px;padding-bottom:60px}
 .hero h1{margin:0;font-family:var(--display);font-stretch:75%;font-weight:800;font-size:clamp(72px,14vw,184px);line-height:.9;letter-spacing:-.02em;color:#fff}
-.hero .when{margin:12px 0 0;font-family:var(--display);font-stretch:75%;font-weight:800;font-size:clamp(32px,5.4vw,66px);line-height:1.05;color:var(--ink)}
+.hero .when{margin:12px 0 0;font-family:var(--display);font-stretch:75%;font-weight:800;font-size:clamp(32px,5.4vw,66px);line-height:1.05;color:#F8DFCB}
 .hero-row{margin-top:40px;display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;justify-content:space-between}
-.hero-row p{flex:1 1 420px;min-width:0;max-width:620px;margin:0;font-size:21px;line-height:1.45}
+.hero-row p{flex:1 1 420px;min-width:0;max-width:620px;margin:0;font-size:21px;line-height:1.45;color:#fff}
 .pill{display:inline-block;padding:15px 28px;background:var(--forest);color:#fff;text-decoration:none;font-weight:600;font-size:19px;border-radius:999px}
 .pill:hover{background:#0D3B27;color:#fff}
 /* The photo is 1000px wide, so it is shown inside the page width, not stretched edge to edge. */

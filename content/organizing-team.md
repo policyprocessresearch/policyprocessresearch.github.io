@@ -18,19 +18,19 @@ COPPR 2028 in Toronto is co-organized by Adrienne Davidson (McMaster University)
 
 ### Paul Cairney
 
-*University of Stirling, UK*
+*University of Stirling,<br>UK*
 
 ![](/media/2023/05/dunlop.jpg)
 
 ### Claire Dunlop
 
-*University of Exeter, UK*
+*University of Exeter,<br>UK*
 
 ![](/media/2026/12/allegra-fullerton.jpg)
 
 ### Allegra Fullerton
 
-*West Virginia University, USA*
+*West Virginia University,<br>USA*
 
 ![](/media/2023/06/xv5ii_yd_400x400.jpeg)
 
@@ -42,7 +42,7 @@ COPPR 2028 in Toronto is co-organized by Adrienne Davidson (McMaster University)
 
 ### Michael D. Jones
 
-*Clemson University, USA*
+*Clemson University,<br>USA*
 
 ![](/media/2023/05/raul-pacheco-vega.png)
 
@@ -66,7 +66,7 @@ COPPR 2028 in Toronto is co-organized by Adrienne Davidson (McMaster University)
 
 ### Mallory SoRelle
 
-*Duke University, USA*
+*Duke University,<br>USA*
 
 ![](/media/2025/01/weiblephoto2_cropped.jpg)
 
@@ -78,4 +78,4 @@ COPPR 2028 in Toronto is co-organized by Adrienne Davidson (McMaster University)
 
 ### Samuel Workman
 
-*West Virginia University, USA*
+*West Virginia University,<br>USA*

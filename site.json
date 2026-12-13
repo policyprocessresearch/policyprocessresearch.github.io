@@ -12,10 +12,10 @@
   },
   "past": [
     {"year": "2026", "place": "Bern, Switzerland", "color": "copper",
-     "blurb": "January 20–23 at the University of Bern. The first COPPR held in Europe.", "link": "Bern program and archive"},
+     "blurb": "January 20–23 at the University of Bern.", "link": "Bern program and archive"},
     {"year": "2024", "place": "Syracuse, New York", "color": "forest",
      "blurb": "May 14–17 at Syracuse University, with the COPPR@Zürich satellite for researchers in Europe.", "link": "Syracuse program and archive"},
     {"year": "2023", "place": "Denver, Colorado", "color": "verdigris",
-     "blurb": "January 12–14 at the University of Colorado Denver. More than 400 participants from 40 countries, 57 panels and 216 presentations.", "link": "Denver schedule and archive"}
+     "blurb": "January 12–14 at the University of Colorado Denver.<br>More than 400 participants from 40 countries, 57 panels and 216 presentations.", "link": "Denver schedule and archive"}
   ]
 }
