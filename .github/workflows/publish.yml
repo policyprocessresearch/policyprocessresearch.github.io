@@ -1,0 +1,113 @@
+# Rebuilds and publishes the website:
+#   - whenever something on the main branch of this repository changes, and
+#   - every 15 minutes, if the Toronto team's repository has changed since the last publish.
+# It can also be started by hand: Actions tab > Publish website > Run workflow.
+name: Publish website
+ 
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+ 
+permissions:
+  contents: read
+ 
+concurrency:
+  group: pages
+  cancel-in-progress: false
+ 
+env:
+  TORONTO_REPO: policyprocessresearch/toronto-2028
+ 
+jobs:
+  check:
+    name: Check for changes
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.decide.outputs.go }}
+      key: ${{ steps.toronto.outputs.key }}
+    steps:
+      - name: Look up the latest Toronto change
+        id: toronto
+        run: |
+          sha=$(git ls-remote "https://github.com/${TORONTO_REPO}.git" HEAD | cut -f1)
+          if [ -z "$sha" ]; then echo "Could not read ${TORONTO_REPO}"; exit 1; fi
+          echo "Latest Toronto change: $sha"
+          echo "key=published-${{ github.sha }}-$sha" >> "$GITHUB_OUTPUT"
+ 
+      - name: Was this already published?
+        id: seen
+        uses: actions/cache/restore@v4
+        with:
+          path: .last-published
+          key: ${{ steps.toronto.outputs.key }}
+          lookup-only: true
+ 
+      - name: Decide
+        id: decide
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ steps.seen.outputs.cache-hit }}" = "true" ]; then
+            echo "Nothing has changed since the last publish."
+            echo "go=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=yes" >> "$GITHUB_OUTPUT"
+          fi
+ 
+  publish:
+    name: Build and publish
+    needs: check
+    if: needs.check.outputs.go == 'yes'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Get this repository's files
+        uses: actions/checkout@v6
+ 
+      - name: Get the Toronto team's files
+        uses: actions/checkout@v6
+        with:
+          repository: ${{ env.TORONTO_REPO }}
+          path: _toronto
+ 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+ 
+      - name: Build the site into docs/
+        run: |
+          pip install markdown jinja2
+          python add_toronto_pages.py _toronto
+          rm -rf _toronto
+          python build.py
+ 
+      - name: Set up Pages
+        uses: actions/configure-pages@v5
+ 
+      - name: Upload the built site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+ 
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4
+ 
+      - name: Note what was published
+        run: date > .last-published
+ 
+      - name: Remember it for the next check
+        uses: actions/cache/save@v4
+        with:
+          path: .last-published
+          key: ${{ needs.check.outputs.key }}
+ 
