@@ -20,18 +20,23 @@ SECTION = [('index', 'Overview'), ('program', 'Program'), ('registration', 'Regi
            ('partner-journals', 'Partner journals'), ('sponsorship-opportunities', 'Sponsorship opportunities')]
 CITY = {'2023': 'Denver', '2024': 'Syracuse', '2026': 'Bern', '2028': 'Toronto'}
 # Old WordPress addresses with no page of their own on the new site.
-EXTRA_REDIRECTS = {'/coppr26-sponsorship-opportunities/': '/2026/sponsors/', '/venue/': '/',
+EXTRA_REDIRECTS = {'/save-the-date-coppr-2028-toronto/': '/2028/', '/coppr26-sponsorship-opportunities/': '/2026/sponsors/', '/venue/': '/',
                    '/program/': '/', '/travel-and-lodging/': '/', '/coppr-blog/': '/', '/1307-2/': '/',
                    '/2024-conference-submission-registration/': '/2024/', '/conference-participation-fund/': '/2024/'}
 
 def read(path):
     text = open(path, encoding='utf-8').read()
     meta = {}
-    if text.startswith('---'):
+    if text.startswith('---') and text.count('---') >= 2:
         _, head, text = text.split('---', 2)
         for line in head.strip().splitlines():
+            if ':' not in line:
+                continue
             k, v = line.split(':', 1)
-            meta[k.strip()] = json.loads(v.strip())
+            try:
+                meta[k.strip()] = json.loads(v.strip())
+            except ValueError:          # forgiving: a title typed without quotes still works
+                meta[k.strip()] = v.strip().strip('"\'')
     return meta, text.strip()
 
 def signup(label):
@@ -80,7 +85,10 @@ def main():
         url = '/' + re.sub(r'(^|/)index$', '', rel) + '/'
         url = url.replace('//', '/')
         year = rel.split('/')[0] if rel[:4].isdigit() else None
-        title = re.sub(r'^COPPR ?\d\d(\d\d)?\s+', '', meta.get('title', rel)) if year else meta.get('title', rel)
+        default_title = dict(SECTION).get(rel.split('/')[-1], rel.split('/')[-1].replace('-', ' ').capitalize())
+        title = meta.get('title') or default_title
+        if year:
+            title = re.sub(r'^COPPR ?\d\d(\d\d)?\s+', '', title)
         pages.append(dict(rel=rel, url=url, year=year, slug=rel.split('/')[-1], title=title, meta=meta, text=text))
         if meta.get('old_url') and meta['old_url'] != url:
             redirects[meta['old_url']] = url

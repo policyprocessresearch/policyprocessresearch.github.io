@@ -13,18 +13,29 @@ The website of the Conference on Policy Process Research, policyprocessresearch.
 
 ## Changing something
 
-1. Edit the file in `content/` (or `site.json`).
-2. Run `python3 build.py` (needs `pip install markdown jinja2` once).
-3. Commit and push everything, including the `docs/` folder. The live site updates in a minute or two.
+1. Edit the file in `content/` (or `site.json`) on GitHub and commit the change.
+2. GitHub rebuilds and publishes the site by itself, usually within two minutes. The **Actions** tab shows a green check when it is done, or a red X if the build failed (the live site then stays as it was).
+
+The rebuild is defined in `.github/workflows/publish.yml`. To build on your own computer instead, run `python3 build.py` (needs `pip install markdown jinja2` once).
+
+## The Toronto 2028 pages
+
+The Toronto pages are not edited here. They live in a separate repository, `policyprocessresearch/toronto-2028`, so that the Toronto team can be given access to those pages alone.
+
+- Every 15 minutes the publishing workflow checks that repository, and republishes the site if it has changed.
+- `add_toronto_pages.py` copies its `pages/*.md` into `content/2028/` and its `media/` files into `/media/toronto/`. Nothing else is taken from it. A page with `draft: yes` in its header is left out until that line is deleted.
+- The copy of `content/2028/` in this repository is only a fallback for building on your own computer.
+- To publish a Toronto change at once: **Actions** tab, **Publish website**, **Run workflow**.
+- GitHub pauses scheduled checks after 60 days without any change in this repository, and emails the owners first. Re-enable them from the **Actions** tab.
+- For the next host, create a new repository the same way and change `TORONTO_REPO` in the workflow and `YEAR` in `add_toronto_pages.py`.
 
 ## Common jobs
 
-- **Edit a page:** change its file in `content/`, rebuild.
-- **Add the sign-up form:** paste the form's link into `signup_url` in `site.json`, rebuild. Buttons appear on the homepage, footer and student page.
+- **Edit a page:** change its file in `content/`.
+- **Add the sign-up form:** paste the form's link into `signup_url` in `site.json`. Buttons appear on the homepage, footer and student page.
 - **Start a new conference year:** copy an existing year folder, rename it, edit the pages, then update `next` and `past` in `site.json` and the `CITY` list near the top of `build.py`.
 - **Add a page to a conference:** add a `.md` file in that year's folder. If its file name is new, add it to the `SECTION` list in `build.py` so it shows in the side menu.
 
 ## Still to do
 
 - Host the two typefaces (Archivo, Libre Franklin) in `static/` instead of loading them from Google Fonts.
-- Rebuild automatically on GitHub when a content file changes, so step 2 above goes away.
